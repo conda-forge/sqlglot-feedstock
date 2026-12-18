@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "30.40.0"
+  version: "30.41.0"
   PYTHON: $PYTHON
   py_bin: ${{ "so" if unix else "pyd" }}
 
@@ -18,7 +18,7 @@ outputs:
       name: sqlglot
     source:
       url: https://pypi.org/packages/source/s/sqlglot/sqlglot-${{ version }}.tar.gz
-      sha256: 89be7ff89628da0e61a9ed14fa44df987ec79fab21111acf5b8890721dddc538
+      sha256: 82c34854caa8a70e8d7eb0527fed35a093a0625caa88537dee4ef9bee3d82fec
     build:
       noarch: python
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
@@ -69,7 +69,7 @@ outputs:
       version: ${{ version }}
     source:
       - url: https://pypi.org/packages/source/s/sqlglotc/sqlglotc-${{ version }}.tar.gz
-        sha256: 9706cdfdf1fe35d06ea631e32fa40d91cff31d6d5d0ab3bcdd2ab2f5ac2e77e0
+        sha256: 922821c8d89627d240facba5cd308cb8854949a7e9be272d0aa06ece77f937f2
       # sqlglotc's sdist ships no LICENSE file; pull the matching tag's from
       # the tobymao/sqlglot monorepo the sqlglotc/ subdirectory is cut from.
       - url: https://raw.githubusercontent.com/tobymao/sqlglot/v${{ version }}/LICENSE
